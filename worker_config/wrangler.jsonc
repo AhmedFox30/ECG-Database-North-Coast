@@ -1,0 +1,41 @@
+{
+  "name": "ecg-north-coast-api",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "../admin",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ecg-north-coast-db",
+      "database_id": "e5140ada-40a2-445f-a085-c3e361972768"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "987261ee05ea407ba13c7a094d90d86f"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "AI_MODEL": "@cf/openai/gpt-oss-20b",
+    "AI_FALLBACK_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false
+    }
+  }
+}

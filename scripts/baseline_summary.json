@@ -1,0 +1,166 @@
+{
+  "version": "2026-12-25.1",
+  "sourceFile": "قاعدة_بيانات_الساحل_الشمالي25-12-2026.xlsx",
+  "updatedAt": "25/12/2026",
+  "counts": {
+    "projects": 20,
+    "employees": 287,
+    "dist": 303,
+    "extracts": 17,
+    "mgmt": 5,
+    "cars": 51,
+    "officials": 20,
+    "housingLeases": 14
+  },
+  "totals": {
+    "projects": 20,
+    "team": 287,
+    "contracts": 1407252006.95,
+    "paid": 845864767.55,
+    "remaining": 803387519.4,
+    "weightedProgress": 0.5872456656536086,
+    "plannedProgress": 0.600372089405161,
+    "paidRatio": 0.5128777290430665
+  },
+  "timingCounts": {
+    "متأخر": 3,
+    "تأخير بسيط": 8,
+    "في الموعد": 3,
+    "متوقف": 2,
+    "blank": 4
+  },
+  "timingCalcCounts": {
+    "متأخر": 11,
+    "تأخير بسيط": 2,
+    "في الموعد": 3,
+    "متوقف": 0,
+    "blank": 4
+  },
+  "extracts": {
+    "total": 17,
+    "real": 10,
+    "paid": 2,
+    "submittedAwaiting": 8,
+    "paidSum": 8656426.4
+  },
+  "links": {
+    "extracts": {
+      "total": 17,
+      "linked": 17
+    },
+    "dist": {
+      "total": 303,
+      "linked": 303
+    },
+    "officials": {
+      "total": 20,
+      "linked": 20
+    },
+    "cars": {
+      "total": 51,
+      "groups": 10,
+      "linkedGroups": 8,
+      "linkedRows": 45,
+      "unlinked": [
+        {
+          "code": "2520",
+          "name": "الضبعة",
+          "count": 4
+        },
+        {
+          "code": "3859",
+          "name": "South Med",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "id": "proj_code",
+      "count": 1,
+      "title": "مشاريع بدون كود مشروع"
+    },
+    {
+      "id": "proj_dates",
+      "count": 4,
+      "title": "تواريخ ناقصة"
+    },
+    {
+      "id": "proj_val",
+      "count": 2,
+      "title": "قيمة عقد غير مسجلة"
+    },
+    {
+      "id": "proj_mgr",
+      "count": 20,
+      "title": "المسؤول بالإدارة غير مسجل"
+    },
+    {
+      "id": "proj_resident",
+      "count": 2,
+      "title": "المهندس المقيم غير مسجل"
+    },
+    {
+      "id": "proj_timing",
+      "count": 4,
+      "title": "موقف زمني غير مصنف"
+    },
+    {
+      "id": "ext_nono",
+      "count": 7,
+      "title": "سطور مستخلصات «لم يُعد بعد»"
+    },
+    {
+      "id": "cars_link",
+      "count": 2,
+      "title": "مجموعات سيارات غير مرتبطة بمشروع"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "southmed-internal",
+      "severity": "resolved",
+      "title": "تعارض قيمة SouthMED داخل ملف Excel — تم الحل بقرار معتمد"
+    },
+    {
+      "id": "dashboard-top-kpi",
+      "severity": "info",
+      "title": "مؤشرات الداشبورد العلوية تختلف عن الإجمالي المعتمد بعد قرار SouthMED"
+    },
+    {
+      "id": "paid-source",
+      "severity": "info",
+      "title": "المنصرف: عمود المشاريع مقابل المستخلصات المصروفة"
+    },
+    {
+      "id": "timing-method",
+      "severity": "info",
+      "title": "تصنيف الموقف الزمني في Excel يختلف عن إعادة الحساب الآلية"
+    }
+  ],
+  "decisionsApplied": [
+    {
+      "decisionId": "southmed-contract-2026-12-25",
+      "project": "مشروع  SouthMED  الساحل الشمالي",
+      "field": "val",
+      "from": null,
+      "to": 242000280
+    },
+    {
+      "decisionId": "southmed-contract-2026-12-25",
+      "project": "مشروع  SouthMED  الساحل الشمالي",
+      "field": "paidX",
+      "from": null,
+      "to": 0
+    },
+    {
+      "decisionId": "southmed-contract-2026-12-25",
+      "project": "مشروع  SouthMED  الساحل الشمالي",
+      "field": "prog",
+      "from": 0.02,
+      "to": 0.02
+    }
+  ],
+  "dataJsBytes": 245013
+}

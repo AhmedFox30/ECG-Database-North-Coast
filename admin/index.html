@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>ECG Project Control — مركز التحكم في البيانات</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="stylesheet" href="admin.css?v=20261227">
+</head>
+<body>
+    <!-- ============ LOGIN ============ -->
+    <section id="loginView" class="login-view">
+        <div class="login-card">
+            <div class="brand">
+                <img src="assets/ECG_logo.png" alt="ECG">
+                <div>
+                    <h1>ECG Project Control</h1>
+                    <p>مركز التحكم في بيانات الساحل الشمالي</p>
+                </div>
+            </div>
+            <div class="login-divider"></div>
+            <h2>تسجيل الدخول</h2>
+            <p class="muted">منصة داخلية خاصة بإدارة البيانات والتقارير التنفيذية. الدخول متاح للحسابات المصرح لها فقط.</p>
+            <form id="loginForm" autocomplete="on">
+                <label>اسم المستخدم
+                    <input id="loginUser" name="username" type="text" autocomplete="username" spellcheck="false" required>
+                </label>
+                <label>كلمة السر
+                    <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <div id="loginErr" class="form-err" hidden></div>
+                <button class="btn gold" type="submit" id="loginBtn">دخول آمن</button>
+            </form>
+            <div class="login-foot">
+                <span>🔒 جلسة مشفّرة عبر HttpOnly Cookie</span>
+                <a href="https://ecg-north-coast-district-database.pages.dev/">العودة إلى لوحة المشاريع الرئيسية</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ APP ============ -->
+    <div id="appView" class="app" hidden>
+        <aside class="side">
+            <div class="side-brand">
+                <img src="assets/ECG_logo.png" alt="ECG">
+                <div>
+                    <b>ECG Project Control</b>
+                    <small>مركز التحكم في البيانات</small>
+                </div>
+            </div>
+            <nav id="sideNav" aria-label="قائمة مركز التحكم"></nav>
+            <div class="side-foot">
+                <a href="https://ecg-north-coast-district-database.pages.dev/" class="btn gold small block" id="homeBtn" data-home="1">🏠 الرئيسية — لوحة المشاريع</a>
+                <button class="btn ghost small block" id="logoutBtn">تسجيل الخروج</button>
+            </div>
+        </aside>
+        <div class="main-col">
+            <header class="topbar">
+                <button class="burger" id="burger" aria-label="القائمة">☰</button>
+                <div class="tb-title" id="tbTitle">نظرة عامة</div>
+                <div class="tb-user">
+                    <a href="https://ecg-north-coast-district-database.pages.dev/" class="btn ghost small tb-home" id="topHomeBtn" data-home="1" title="العودة إلى لوحة المشاريع الرئيسية (نفس التبويب)"><span aria-hidden="true">🏠</span><span class="tb-home-label">الرئيسية</span></a>
+                    <button class="btn ghost small" id="btnRequestData" onclick="location.href='#/request-data'" title="طلب بيانات مشروع">📋 طلب بيانات</button>
+                    <span id="roleBadge" class="badge"></span>
+                    <span id="userChip" class="user-chip"></span>
+                </div>
+            </header>
+            <div id="gmNotice" class="gm-notice" hidden></div>
+            <main id="view" class="view" tabindex="-1"><div class="loading">جارٍ التحميل…</div></main>
+        </div>
+    </div>
+
+    <div id="toastWrap" aria-live="polite"></div>
+    <input type="file" id="xlsxInput" accept=".xlsx,.xls" hidden>
+
+    <script src="vendor/xlsx.full.min.js?v=20261227"></script>
+    <script src="admin.js?v=20261227"></script>
+</body>
+</html>
