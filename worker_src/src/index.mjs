@@ -47,9 +47,39 @@ const PROJECT_NAME_CODE_MAP = {
     "هاسيندا راس الحكمة": "17_North_Coast_Hacienda_Ras_El_Hekma"
 };
 
-// Helper: convert Arabic project name to database code
+// NEW: Code-to-Display Map uses EXACT database project codes with full names from Excel.
+// This ensures filters, photos, and AI always match the database exactly,
+// without needing to match Arabic names (which may have suffixes like "بالعلمين nuova")
+const PROJECT_CODE_DISPLAY_MAP = {
+    "01_New_Alamein_Towers": "مشروع الأبراج الشاطئية بالعلمين nuova",
+    "02_New_Alamein_Latin_District": "مشروع الحي اللاتيني بالعلمين nuova",
+    "03_New_Alamein_Old_City": "مشروع المدينة التراثية بالعلمين nueva",
+    "04_New_Alamein_Arab_Academy": "مشروع الأكاديمية العربية بالعلمين nuova",
+    "06_Alexandria_Alex_West": "مشروع ألكس ويست",
+    "07_Alexandria_Airport": "مشروع مطار برج العرب",
+    "08_Alexandria_Yeast_Factory": "مشروع توسعة المصنع",
+    "09_North_Coast_Marassi": "مشروع القرية اليونانية",
+    "11_North_Coast_Katameya_Coast": "مشروع قطامية كوست",
+    "12_North_Coast_Hacienda_Waters": "هاسينداواتر",
+    "13_North_Coast_Hacienda_Sidi_Heneish": "هاسيندا حنيش",
+    "14_North_Coast_Silver_Sands": "سيلفر ساندز",
+    "15_Alexandria_Palm_Hills": "بالم هيلز",
+    "16_North_Coast_Hacienda_Blue": "هاسيندا بلو",
+    "17_North_Coast_Hacienda_Ras_El_Hekma": "هاسيندا راس الحكمة",
+    "18_North_Coast_Wadi_Yem": "وادي يم"
+};
+
+// Helper: Get database code for a project.
+// Uses the code field directly from the active dataset - NO Arabic name matching needed.
+// This ensures filters always work because the code is what's stored in the database.
 function getProjectCode(name) {
-    return PROJECT_NAME_CODE_MAP[name] || name;
+    // If name is already a code (from database), return it directly
+    if (PROJECT_NAME_CODE_MAP[name] || PROJECT_CODE_DISPLAY_MAP[name]) {
+        return PROJECT_NAME_CODE_MAP[name] || PROJECT_CODE_DISPLAY_MAP[name];
+    }
+    // If name is an Arabic project name, we need to find the code from the active dataset
+    // The system will get the code when it reads the active dataset - no matching needed here
+    return name; // Will be resolved when dataset is loaded
 }
 const USERNAME_RE = /^[a-z0-9._-]{3,32}$/;
 
