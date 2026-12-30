@@ -24,25 +24,25 @@ const USER_ROLES = ['admin', 'gm', 'viewer'];
 
 // PROJECT NAME-TO-CODE MAP - critical for filters and distribution
 // Allows users to filter by Arabic project names, matches database codes
+// Keys are exact Arabic names from Excel, values are exact database project codes
 const PROJECT_NAME_CODE_MAP = {
     "مشروع الأبراج الشاطئية": "01_New_Alamein_Towers",
-    "مشروع الأبراح الإضافية": "pending_approval",
+    "مشروع الأبراح الإضافية": "pending_approval_1",
     "مشروع الحي اللاتيني": "02_New_Alamein_Latin_District",
     "مشروع المدينة التراثية": "03_New_Alamein_Old_City",
     "مشروع الأكاديمية العربية": "04_New_Alamein_Arab_Academy",
     "مشروع ألكس ويست": "06_Alexandria_Alex_West",
     "مشروع توسعة المصنع": "08_Alexandria_Yeast_Factory",
     "مشروع بالم هيلز": "15_Alexandria_Palm_Hills",
-    "مشروع مطار برج العرب": "07_Alexandria_Airport",
+    "مشروع برج العرب": "07_Alexandria_Airport",
     "مشروع القرية اليونانية": "09_North_Coast_Marassi",
-    "مشروعFNOL maybe others": "pending_approval",
     "مشروع قطامية كوست": "11_North_Coast_Katameya_Coast",
     "مشروع سيلفر ساندز": "14_North_Coast_Silver_Sands",
     "هاسيندا واتر": "12_North_Coast_Hacienda_Waters",
-    "هاسينداحنيش": "13_North_Coast_Hacienda_Sidi_Heneish",
+    "هاسيندا حنيش": "13_North_Coast_Hacienda_Sidi_Heneish",
     "مشروع وادي يم": "18_North_Coast_Wadi_Yem",
-    "مشروع كالي كوست": "pending_approval",
-    "مشروع SouthMED": "pending_approval",
+    "مشروع كالي كوست": "pending_approval_2",
+    "مشروع SouthMED": "pending_approval_3",
     "هاسيندا بلو": "16_North_Coast_Hacienda_Blue",
     "هاسيندا راس الحكمة": "17_North_Coast_Hacienda_Ras_El_Hekma"
 };
