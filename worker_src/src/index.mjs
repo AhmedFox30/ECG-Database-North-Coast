@@ -51,10 +51,10 @@ const PROJECT_NAME_CODE_MAP = {
 // This ensures filters, photos, and AI always match the database exactly,
 // without needing to match Arabic names (which may have suffixes like "بالعلمين nuova")
 const PROJECT_CODE_DISPLAY_MAP = {
-    "01_New_Alamein_Towers": "مشروع الأبراج الشاطئية بالعلمين nuova",
-    "02_New_Alamein_Latin_District": "مشروع الحي اللاتيني بالعلمين nuova",
-    "03_New_Alamein_Old_City": "مشروع المدينة التراثية بالعلمين nueva",
-    "04_New_Alamein_Arab_Academy": "مشروع الأكاديمية العربية بالعلمين nuova",
+    "01_New_Alamein_Towers": "مشروع الأبراج الشاطئية",
+    "02_New_Alamein_Latin_District": "مشروع الحي اللاتيني",
+    "03_New_Alamein_Old_City": "مشروع المدينة التراثية",
+    "04_New_Alamein_Arab_Academy": "مشروع الأكاديمية العربية",
     "06_Alexandria_Alex_West": "مشروع ألكس ويست",
     "07_Alexandria_Airport": "مشروع مطار برج العرب",
     "08_Alexandria_Yeast_Factory": "مشروع توسعة المصنع",
