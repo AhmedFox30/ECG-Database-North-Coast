@@ -1289,7 +1289,37 @@
             <div id="gx"></div>
             <h2 class="sec">فريق العمل بالمشروع — عدد الفريق: ${tm.length}</h2><div id="gt"></div>`;
 
-        $('#ps').onchange = e => { CUR = e.target.value; V.analysis(m); };\n        const advBtn = $('#advAnalysisBtn');\n        if (advBtn) {\n            advBtn.onclick = () => {\n                const p = currentProject();\n                if (!p) return;\n                const e = getScheduleInfo(p);\n                const recs = [];\n                if (e.timing === 'متأخر') recs.push('مراجعة أسباب التأخر الزمني ووضع خطة تعويضية للانتهاء.');\n                if (p.dev != null && p.dev < -0.05) recs.push('التقدم الفعلي أقل من المخطط بـ 5% أو أكثر — مراجعة جدول الأعمال.');\n                if (p.cxSt && p.cxSt !== 'تم صرفه' && p.cxSt !== 'لا يوجد مستخلص') recs.push('متابعة صرف المستخلص الحالي.');\n                if (!p.n) recs.push('مراجعة توزيع الفريق على المشروع.');\n                if (p.pp != null && p.pp < 0.5) recs.push('نسبة السداد أقل من 50% — متابعة التحصيل (Consultant monitoring only).');\n                const html = `\n                    <div class=\"analysis-modal\">\n                        <h3>🔍 تحليل متقدم — ${esc(p.name)}</h3>\n                        <div class=\"kp-row\">\n                            <div class=\"k-item\"><small>قيمة العقد</small><b>${p.hasVal ? N(p.cur) : MISSING}</b><span>ج.م</span></div>\n                            <div class=\"k-item\"><small>المنصرف</small><b>${p.paidKnown ? N(p.paid) : MISSING}</b><span>${P1(p.pp)}</span></div>\n                            <div class=\"k-item\"><small>الإنجاز الفعلي</small><b>${P1(p.prog)}</b><span>المخطط ${P1(p.plan)}</span></div>\n                            <div class=\"k-item\"><small>أيام التأخير</small><b>${e.delayDays != null ? N(e.delayDays) : MISSING}</b><span>يوم</span></div>\n                        </div>\n                        <h4 style=\"margin-top:14px\">📌 توصيات</h4>\n                        <div class=\"analysis-actions-list\"><ul>${recs.map(r => '<li>' + esc(r) + '</li>').join('')}</ul></div>\n                        <div class=\"analysis-actions\" style=\"margin-top:14px;display:flex;gap:8px;justify-content:flex-end\">\n                            <button class=\"btn ghost\" data-close=\"1\">إغلاق</button>\n                        </div>\n                    </div>`;\n                openModal(html);\n            };\n        }
+        $('#ps').onchange = e => { CUR = e.target.value; V.analysis(m); };
+        const advBtn = $('#advAnalysisBtn');
+        if (advBtn) {
+            advBtn.onclick = () => {
+                const p = currentProject();
+                if (!p) return;
+                const e = getScheduleInfo(p);
+                const recs = [];
+                if (e.timing === 'متأخر') recs.push('مراجعة أسباب التأخر الزمني ووضع خطة تعويضية للانتهاء.');
+                if (p.dev != null && p.dev < -0.05) recs.push('التقدم الفعلي أقل من المخطط بـ 5% أو أكثر — مراجعة جدول الأعمال.');
+                if (p.cxSt && p.cxSt !== 'تم صرفه' && p.cxSt !== 'لا يوجد مستخلص') recs.push('متابعة صرف المستخلص الحالي.');
+                if (!p.n) recs.push('مراجعة توزيع الفريق على المشروع.');
+                if (p.pp != null && p.pp < 0.5) recs.push('نسبة السداد أقل من 50% — متابعة التحصيل (Consultant monitoring only).');
+                const html = `
+                    <div class=\"analysis-modal\">
+                        <h3>🔍 تحليل متقدم — ${esc(p.name)}</h3>
+                        <div class=\"kp-row\">
+                            <div class=\"k-item\"><small>قيمة العقد</small><b>${p.hasVal ? N(p.cur) : MISSING}</b><span>ج.م</span></div>
+                            <div class=\"k-item\"><small>المنصرف</small><b>${p.paidKnown ? N(p.paid) : MISSING}</b><span>${P1(p.pp)}</span></div>
+                            <div class=\"k-item\"><small>الإنجاز الفعلي</small><b>${P1(p.prog)}</b><span>المخطط ${P1(p.plan)}</span></div>
+                            <div class=\"k-item\"><small>أيام التأخير</small><b>${e.delayDays != null ? N(e.delayDays) : MISSING}</b><span>يوم</span></div>
+                        </div>
+                        <h4 style=\"margin-top:14px\">📌 توصيات</h4>
+                        <div class=\"analysis-actions-list\"><ul>${recs.map(r => '<li>' + esc(r) + '</li>').join('')}</ul></div>
+                        <div class=\"analysis-actions\" style=\"margin-top:14px;display:flex;gap:8px;justify-content:flex-end\">
+                            <button class=\"btn ghost\" data-close=\"1\">إغلاق</button>
+                        </div>
+                    </div>`;
+                openModal(html);
+            };
+        }
 
         grid($('#gx'), [
             C('رقم', x => x.no),
