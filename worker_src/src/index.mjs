@@ -154,7 +154,9 @@ function clientIp(request) {
 function sameOrigin(request) {
     const origin = request.headers.get('Origin');
     if (!origin) return true; // non-browser clients (curl/CLI) have no Origin
-    return origin === new URL(request.url).origin;
+    const urlOrigin = new URL(request.url).origin;
+    const trusted = [urlOrigin, 'https://ecg-north-coast-district-database.pages.dev'];
+    return trusted.includes(origin);
 }
 async function readJson(request) {
     try { return await request.json(); } catch { return null; }
@@ -185,7 +187,7 @@ function requireRole(auth, roles) {
     return null;
 }
 function sessionCookie(token, maxAge) {
-    return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+    return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=${maxAge}`;
 }
 
 async function handleLogin(request, env) {
