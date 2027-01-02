@@ -852,7 +852,7 @@
     function projectCardHTML(p, idx) {
         const m = mediaOf(p);
         const acc = CARD_ACCENTS[(idx || 0) % CARD_ACCENTS.length];
-        return `<article class="project-card rich" data-name="${esc(p.name)}" data-code="${esc(p.code || '')}" data-open-modal="${esc(p.name)}" data-go="${esc(p.name)}" style="--acc:${acc};cursor:pointer">
+        return `<article class="project-card rich" data-name="${esc(p.name)}" data-code="${esc(p.code || '')}" data-go="${esc(p.name)}" style="--acc:${acc};cursor:pointer">
             <div class="pc-media">
                 ${m.cover_photo ? `<img loading="lazy" src="${esc(m.cover_photo)}" alt="${esc(p.name)}">` : `<div class="no-photo-placeholder"><span>📍</span><b>${esc(p.loc || 'الساحل الشمالي')}</b><small>في انتظار صور رسمية</small></div>`}
                 <div class="pc-overlay"></div>
