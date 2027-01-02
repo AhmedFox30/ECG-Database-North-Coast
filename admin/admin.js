@@ -1661,6 +1661,8 @@ const confirmBtn = $('#trainConfirmLib');
                 renderAiTrainingShell(view);
             };
         }
+        // ربط أزرار حذف عناصر التدريب
+        view.querySelectorAll('button[data-del-train]').forEach(btn => {
             btn.onclick = () => {
                 const id = Number(btn.dataset.delTrain), title = btn.dataset.trainTitle || '';
                 confirmModal('حذف عنصر تدريب', `<p>سيتم حذف «${esc(title)}» من تدريب المساعد الذكي نهائياً.</p>`, 'حذف', 'danger', async () => {
@@ -1844,8 +1846,9 @@ const confirmBtn = $('#trainConfirmLib');
                     <a class="btn ghost small" href="${HOME_URL}" target="_top">🏠 لوحة المشاريع العامة</a>
                 </div>
             </div>
+        `;
 
-            // WhatsApp integration modal - ready for API
+    // WhatsApp integration modal - ready for API
             function showWhatsAppModal() {
                 const modal = document.createElement('div');
                 modal.innerHTML = `
@@ -1883,7 +1886,7 @@ const confirmBtn = $('#trainConfirmLib');
                 `;
                 document.body.appendChild(modal);
                 // Populate projects in select
-                const projects = ${JSON.stringify((state.panel && state.panel.tools || []).map(t => t.name || t.key || '') || ['Project 1', 'Project 2'])};
+                const projects = (state.panel && state.panel.tools || []).map(t => t.name || t.key || '') || ['Project 1', 'Project 2'];
                 const select = $('#projectSelect');
                 if (select) {
                     projects.forEach(p => {
@@ -1916,7 +1919,7 @@ const confirmBtn = $('#trainConfirmLib');
                 hideWhatsAppModal();
             }
 
-            // Show modal when admin panel loads (or can be triggered from nav)
+        // Show modal when admin panel loads (or can be triggered from nav)
             renderAdminPanelShell.original = renderAdminPanelShell;
             renderAdminPanelShell = async (view) => {
                 await renderAdminPanelShell.original(view);
