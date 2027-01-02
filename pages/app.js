@@ -852,7 +852,7 @@
     function projectCardHTML(p, idx) {
         const m = mediaOf(p);
         const acc = CARD_ACCENTS[(idx || 0) % CARD_ACCENTS.length];
-        return `<article class="project-card rich" data-name="${esc(p.name)}" data-code="${esc(p.code || '')}" data-open-modal="${esc(p.name)}" style="--acc:${acc}">
+        return `<article class="project-card rich" data-name="${esc(p.name)}" data-code="${esc(p.code || '')}" data-open-modal="${esc(p.name)}" data-go="${esc(p.name)}" style="--acc:${acc};cursor:pointer">
             <div class="pc-media">
                 ${m.cover_photo ? `<img loading="lazy" src="${esc(m.cover_photo)}" alt="${esc(p.name)}">` : `<div class="no-photo-placeholder"><span>📍</span><b>${esc(p.loc || 'الساحل الشمالي')}</b><small>في انتظار صور رسمية</small></div>`}
                 <div class="pc-overlay"></div>
@@ -874,7 +874,7 @@
                     <div><small>المنصرف (مليون)</small><b>${p.paidKnown ? N(p.paid / 1e6, 2) : MISSING}</b></div>
                     <div><small>عدد الفريق</small><b>${p.n || 0}</b></div>
                 </div>
-                <div class="card-foot"><span>عرض الصور والتفاصيل</span><span>←</span></div>
+                <div class="card-foot"><span class="go-card" data-go="${esc(p.name)}">كارت المشروع</span><span class="go-analysis" data-analyze="analysis" data-proj="${esc(p.name)}">تحليل المشروع</span><span class="go-modal" data-open-modal="${esc(p.name)}">صور وتفاصيل</span></div>
             </div>
         </article>`;
     }
@@ -2773,6 +2773,15 @@
     ];
 
     function go(t) {
+        // Support hash with query params: #card?proj=ProjectName or #analysis?proj=ProjectName
+        let projFromHash = null;
+        if (t && t.includes('?')) {
+            const parts = t.split('?', 2);
+            t = parts[0];
+            const params = new URLSearchParams(parts[1]);
+            projFromHash = params.get('proj');
+        }
+        if (projFromHash) CUR = projFromHash;
         if (!V[t]) t = 'dash';
         currentPage = t;
         document.querySelectorAll('#nv button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
@@ -2815,7 +2824,11 @@
         // Delegated clicks
         document.addEventListener('click', e => {
             const an = e.target.closest('[data-analyze]');
-            if (an) { if (an.dataset.proj) CUR = an.dataset.proj; openAnalysis(an.dataset.analyze); return; }
+            if (an) {
+                if (an.dataset.proj) CUR = an.dataset.proj;
+                if (an.dataset.analyze === 'analysis') { closeModal(); if (location.hash === '#analysis') render(); else location.hash = 'analysis'; return; }
+                openAnalysis(an.dataset.analyze); return;
+            }
 
             const openM = e.target.closest('[data-open-modal]');
             if (openM) { openProjectModal(openM.dataset.openModal); return; }

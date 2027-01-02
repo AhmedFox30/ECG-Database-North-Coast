@@ -665,6 +665,14 @@ tfoot td { font-weight: 700; background: var(--zb); border-top: 2px solid var(--
 .project-card .pm-line { margin: 5px 0 0; color: var(--gold); font-size: 12.5px; font-weight: 600; }
 .project-card .desc { margin: 8px 0 0; color: #c7d6ee; font-size: 12.5px; line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; min-height: 76px; }
 .project-card .card-foot { margin-top: 10px; color: var(--nv); font-size: 12.5px; font-weight: 700; }
+.project-card .card-foot span { display:inline-block; margin:0 6px 4px 0; padding:2px 8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:6px; cursor:pointer; font-size:11.5px; transition:all .15s ease; }
+.project-card .card-foot span:hover { background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.35); color:#fff; }
+.project-card .card-foot span.go-card { border-color:#4da3ff; color:#4da3ff; }
+.project-card .card-foot span.go-card:hover { background:#4da3ff; color:#000; }
+.project-card .card-foot span.go-analysis { border-color:#34d399; color:#34d399; }
+.project-card .card-foot span.go-analysis:hover { background:#34d399; color:#000; }
+.project-card .card-foot span.go-modal { border-color:#a78bfa; color:#a78bfa; }
+.project-card .card-foot span.go-modal:hover { background:#a78bfa; color:#000; }
 
 .card-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; margin-bottom: 14px; align-items: start; }
 .card-hero .detail-cover { grid-column: 1; grid-row: 1; height: 290px; border-radius: 12px; width: 100%; object-fit: cover; display: block; background: #0a1a35; }
