@@ -1,1 +1,90 @@
-error code: 1042
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>لوحة متابعة مشاريع إدارة الساحل الشمالي</title>
+    <!-- PWA: installable app preview on mobile -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0b1d40">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="الساحل الشمالي">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="stylesheet" href="assets/leaflet/leaflet.css?v=20261228">
+    <link rel="stylesheet" href="styles.css?v=20261228">
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="top">
+        <img class="ecg-logo" src="assets/ECG_logo.png" alt="ECG — مجموعة المهندسين الاستشاريين — ENGINEERING CONSULTANTS GROUP S.A.">
+
+        <div class="title-wrap">
+            <h1>لوحة متابعة مشاريع إدارة الساحل الشمالي</h1>
+            <p id="up"></p>
+        </div>
+
+        <div class="top-actions">
+            <button class="btn" id="btnImport">🔐 تسجيل الدخول</button>
+<button class="btn ghost" id="homeBtn">🏠 الرئيسية</button>
+            <button class="btn ghost" id="btnPrint">🖨 طباعة</button>
+            
+        
+
+        </div>
+    </header>
+
+    <!-- ================= NAVIGATION ================= -->
+    <nav id="nv" aria-label="التنقل الرئيسي"></nav>
+
+    <!-- ================= MAIN ================= -->
+    <main id="m" tabindex="-1"></main>
+
+    <!-- Modal + toast roots -->
+    <div id="modalRoot"></div>
+    <div id="toastWrap" aria-live="polite"></div>
+
+    <!-- Auto-redirect to dashboard -->
+    <script>
+      // Redirect to dashboard on load if no hash is present
+      if (!location.hash) {
+        location.hash = '#dash';
+      }
+    </script>
+    <!-- PWA Service Worker registration + automatic update/reload -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        const hadController = !!navigator.serviceWorker.controller;
+        let swReloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController || swReloading) return;
+          swReloading = true;
+          location.reload();
+        });
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => {
+            console.log('PWA SW registered');
+            const check = () => reg.update().catch(() => {});
+            check();
+            setInterval(check, 5 * 60 * 1000);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+            window.addEventListener('online', check);
+          })
+          .catch((e) => console.log('PWA SW registration failed:', e));
+      }
+    </script>
+    <!-- Scripts (all local, works offline) -->
+    <script src="assets/leaflet/leaflet.js?v=20261228"></script>
+    <script src="data.js?v=20261228"></script>
+    <script src="ai_dataset.js?v=20261228"></script>
+    <script src="project_media.js?v=20261228"></script>
+    <script src="assets/xlsx.full.min.js?v=20261228"></script>
+    <script src="config.js?v=20261228"></script>
+    <script src="bootstrap.js?v=20261228"></script>
+<script src="app.js?v=20261228"></script>
+
+</body>
+</html>
