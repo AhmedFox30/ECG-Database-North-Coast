@@ -32,3 +32,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: e8b6e776a5fe77e7c49214a118762c30
           command: pages deploy pages --project-name=ecg-north-coast-district-database
+" path="F:\AI Projects\Git_Desk\ECG-Database-North-Coast\.github\workflows\deploy.yml
