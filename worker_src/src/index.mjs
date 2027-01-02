@@ -1097,13 +1097,19 @@ async function handleApi(request, env) {
     if (p === '/api/public/dataset' && method === 'GET') {
         const dataset = await getPublicDataset(env);
         if (!dataset) return json({ ok: false, error: 'no_active', message: 'لا يوجد إصدار منشور بعد.' }, 503, { 'Access-Control-Allow-Origin': '*' });
+        const version = String(dataset.meta && dataset.meta.version || '');
+        const etag = '"' + version + '"';
+        if (request.headers.get('If-None-Match') === etag) {
+            return new Response(null, { status: 304, headers: { 'ETag': etag, 'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400', 'Access-Control-Allow-Origin': '*' } });
+        }
         return new Response(JSON.stringify(dataset), {
             status: 200,
             headers: {
                 ...JSON_HEADERS,
-                'Cache-Control': 'no-store',
+                'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
                 'Access-Control-Allow-Origin': '*',
-                'X-Data-Version': String(dataset.meta && dataset.meta.version || '')
+                'ETag': etag,
+                'X-Data-Version': version
             }
         });
     }
