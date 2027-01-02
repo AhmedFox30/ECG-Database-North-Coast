@@ -2902,3 +2902,4 @@
     else { initDataFromAPI().then(init); }
 
 })();
+ 
