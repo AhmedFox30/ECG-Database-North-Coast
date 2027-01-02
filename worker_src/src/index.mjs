@@ -26,11 +26,12 @@ const USER_ROLES = ['admin', 'gm', 'viewer'];
 // Allows users to filter by Arabic project names, matches database codes
 // Keys are exact Arabic names from Excel, values are exact database project codes
 const PROJECT_NAME_CODE_MAP = {
-    "مشروع الأبراج الشاطئية": "01_New_Alamein_Towers",
-    "مشروع الأبراح الإضافية": "pending_approval_1",
-    "مشروع الحي اللاتيني": "02_New_Alamein_Latin_District",
-    "مشروع المدينة التراثية": "03_New_Alamein_Old_City",
-    "مشروع الأكاديمية العربية": "04_New_Alamein_Arab_Academy",
+    // Names must match EXACTLY what's in the database (baseline_dataset.json)
+    "مشروع الأبراج الشاطئية بالعلمين الجديدة": "01_New_Alamein_Towers",
+    "مشروع الأبراح الإضافية بالعلمين الجديدة": "pending_approval_1",
+    "مشروع الحي اللاتيني بالعلمين الجديدة": "02_New_Alamein_Latin_District",
+    "مشروع المدينة التراثية بالعلمين الجديدة": "03_New_Alamein_Old_City",
+    "مشروع الأكاديمية العربية بالعلمين الجديدة": "04_New_Alamein_Arab_Academy",
     "مشروع ألكس ويست": "06_Alexandria_Alex_West",
     "مشروع توسعة المصنع": "08_Alexandria_Yeast_Factory",
     "مشروع بالم هيلز": "15_Alexandria_Palm_Hills",
@@ -51,16 +52,16 @@ const PROJECT_NAME_CODE_MAP = {
 // This ensures filters, photos, and AI always match the database exactly,
 // without needing to match Arabic names (which may have suffixes like "بالعلمين nuova")
 const PROJECT_CODE_DISPLAY_MAP = {
-    "01_New_Alamein_Towers": "مشروع الأبراج الشاطئية",
-    "02_New_Alamein_Latin_District": "مشروع الحي اللاتيني",
-    "03_New_Alamein_Old_City": "مشروع المدينة التراثية",
-    "04_New_Alamein_Arab_Academy": "مشروع الأكاديمية العربية",
+    "01_New_Alamein_Towers": "مشروع الأبراج الشاطئية بالعلمين الجديدة",
+    "02_New_Alamein_Latin_District": "مشروع الحي اللاتيني بالعلمين الجديدة",
+    "03_New_Alamein_Old_City": "مشروع المدينة التراثية بالعلمين الجديدة",
+    "04_New_Alamein_Arab_Academy": "مشروع الأكاديمية العربية بالعلمين الجديدة",
     "06_Alexandria_Alex_West": "مشروع ألكس ويست",
-    "07_Alexandria_Airport": "مشروع مطار برج العرب",
+    "07_Alexandria_Airport": "مشروع برج العرب",
     "08_Alexandria_Yeast_Factory": "مشروع توسعة المصنع",
     "09_North_Coast_Marassi": "مشروع القرية اليونانية",
     "11_North_Coast_Katameya_Coast": "مشروع قطامية كوست",
-    "12_North_Coast_Hacienda_Waters": "هاسينداواتر",
+    "12_North_Coast_Hacienda_Waters": "هاسيندا واتر",
     "13_North_Coast_Hacienda_Sidi_Heneish": "هاسيندا حنيش",
     "14_North_Coast_Silver_Sands": "سيلفر ساندز",
     "15_Alexandria_Palm_Hills": "بالم هيلز",
