@@ -42,8 +42,7 @@
             init.headers['Content-Type'] = 'application/json';
             init.body = JSON.stringify(opts.body);
         }
-        let res;
-        try { res = await fetch(path, init); }
+        let res;\\n        try { res = await fetch(url, init); }","oldString":"let res;\\n        try { res = await fetch(path, init); }","path":"F:\AI Projects\Git_Desk\ECG-Database-North-Coast\admin\admin.js
         catch (e) { const err = new Error('تعذر الاتصال بالخادم. تحقق من الاتصال بالإنترنت.'); err.status = 0; throw err; }
         let data = null;
         try { data = await res.json(); } catch (e) { data = null; }
