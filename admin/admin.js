@@ -34,8 +34,10 @@
 
     /* ================= API ================= */
     async function api(path, opts = {}) {
-        const origin = (opts && opts.origin) ? opts.origin : (window.NC_CONFIG && window.NC_CONFIG.adminOrigin) || self.location.origin;
-        const init = { method: opts.method || 'GET', credentials: 'same-origin', cache: 'no-store', headers: { 'Origin': origin } };
+        const base = (window.NC_CONFIG && (window.NC_CONFIG.apiBase || window.NC_CONFIG.adminOrigin)) || self.location.origin;
+        const origin = (opts && opts.origin) ? opts.origin : base;
+        const url = base.replace(/\/$/, '') + (path.startsWith('/') ? path : '/' + path);
+        const init = { method: opts.method || 'GET', credentials: 'include', cache: 'no-store', headers: { 'Origin': origin } };
         if (opts.body !== undefined) {
             init.headers['Content-Type'] = 'application/json';
             init.body = JSON.stringify(opts.body);
@@ -1566,7 +1568,10 @@ ${o && o.gapsCount ? `${o.gapsCount} فجوات بيانات` : 'لا توجد �
                         </label>
                         <div class="actions-row"><button class="btn gold" type="submit" id="trainSubmit">➕ حفظ التدريب</button></div>
                     </form>
-                    <div class="callout info" style="margin-top:12px">لا تُدخل بيانات شخصية (هواتف/بريد) في التدريب. الإجابات المعتمدة تُخزَّن في D1 وتُقرأ عبر <span class="ver-chip">/api/public/ai-training</span>.</div>
+                    <div class="actions-row" style="margin-top:12px">
+                            <button class="btn gold" id="trainConfirmLib" type="button">✅ تأكيد التدريب المحدد</button>
+                            <span id="trainLibStatus" class="small muted" style="margin-right:10px"></span>
+                        </div>
                 </div>
                 <div class="card">
                     <h3>مهارات المساعد الحالية <span class="sub">${builtin.length + skills.length} مهارة</span></h3>
@@ -1631,7 +1636,32 @@ ${o && o.gapsCount ? `${o.gapsCount} فجوات بيانات` : 'لا توجد �
                 toast(err.message || 'تعذر حفظ التدريب', 'err');
             }
         };
-        view.querySelectorAll('[data-del-train]').forEach(btn => {
+const confirmBtn = $('#trainConfirmLib');
+        if (confirmBtn) {
+            confirmBtn.onclick = async () => {
+                const statusEl = $('#trainLibStatus');
+                const checked = Array.from(view.querySelectorAll('input[type="checkbox"][id^="train-"]:checked'));
+                if (!checked.length) { toast('اختر عنصراً على الأقل من المكتبة.', 'err'); return; }
+                confirmBtn.disabled = true; confirmBtn.textContent = 'جارٍ الحفظ…';
+                if (statusEl) statusEl.textContent = '';
+                let added = 0, failed = 0;
+                for (const cb of checked) {
+                    const catId = cb.id.split('-')[1], itemId = cb.id.split('-').slice(2).join('-');
+                    const cat = TRAINING_CATEGORIES.find(c => c.id === catId);
+                    const item = cat && cat.items.find(i => i.id === itemId);
+                    if (!item) { failed++; continue; }
+                    try {
+                        await api('/api/admin/ai-training/add', { method: 'POST', body: { type: 'skill', title: item.name, content: `${item.name} — ${item.level} (${cat.name})` } });
+                        added++;
+                    } catch (e) { failed++; }
+                }
+                state.training = await api('/api/admin/ai-training').catch(() => state.training);
+                confirmBtn.disabled = false; confirmBtn.textContent = '✅ تأكيد التدريب المحدد';
+                if (statusEl) statusEl.textContent = `تمت إضافة ${added} عنصر${failed ? '، فشل ' + failed : ''}.`;
+                toast(`تمت إضافة ${added} عنصر من مكتبة التدريب.`, added ? 'ok' : 'err');
+                renderAiTrainingShell(view);
+            };
+        }
             btn.onclick = () => {
                 const id = Number(btn.dataset.delTrain), title = btn.dataset.trainTitle || '';
                 confirmModal('حذف عنصر تدريب', `<p>سيتم حذف «${esc(title)}» من تدريب المساعد الذكي نهائياً.</p>`, 'حذف', 'danger', async () => {
@@ -1916,7 +1946,7 @@ ${o && o.gapsCount ? `${o.gapsCount} فجوات بيانات` : 'لا توجد �
             out.innerHTML = '<div class="ai-thinking"><i></i><i></i><i></i> جارٍ إرسال السؤال إلى نموذج الذكاء الاصطناعي…</div>';
             const t0 = performance.now();
             try {
-                const res = await fetch('/api/public/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, localAnswer: '' }) });
+                const res = await fetch((window.NC_CONFIG && (window.NC_CONFIG.apiBase || window.NC_CONFIG.adminOrigin) || self.location.origin).replace(/\/$/, '') + '/api/public/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, localAnswer: '' }) });
                 const j = await res.json();
                 const ms = Math.round(performance.now() - t0);
                 if (j && j.ai && j.answer) {
