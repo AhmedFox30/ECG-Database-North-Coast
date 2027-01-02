@@ -1,7 +1,7 @@
 {
   "previews": {},
   "name": "ecg-north-coast-api",
-  "main": "src/index.mjs",
+  "main": "../worker_src/src/index.mjs",
   "compatibility_date": "2026-12-27",
   "assets": {
     "directory": "../admin",

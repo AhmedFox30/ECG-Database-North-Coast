@@ -6,7 +6,7 @@
    ============================================================ */
 import {
     parseWorkbookRaw, canonicalize, diffDatasets, recomputeDataset, ENGINE_VERSION
-} from '../../shared/engine.mjs';
+} from './engine.mjs';
 
 const JSON_HEADERS = {
     'Content-Type': 'application/json; charset=utf-8',
